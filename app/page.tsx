@@ -2,6 +2,14 @@
 
 import { useState, useEffect } from 'react';
 
+import { motion } from 'framer-motion';
+
+import {
+  Sparkles,
+  Rocket,
+  Copy,
+} from 'lucide-react';
+
 const categoriesData: Record<string, string[]> = {
 
   "Technology": [
@@ -188,7 +196,6 @@ export default function Home() {
   const [language, setLanguage] =
     useState<string>('English');
 
-  // PHASE 2
   const [stylePreset, setStylePreset] =
     useState<string>('Cinematic');
 
@@ -279,14 +286,14 @@ export default function Home() {
       } else {
 
         setErrorMsg(
-          "Oops! Backend issue. Please try again."
+          "Backend issue. Try again."
         );
       }
 
     } catch {
 
       setErrorMsg(
-        "Error connecting to the server."
+        "Connection error."
       );
     }
 
@@ -309,329 +316,493 @@ export default function Home() {
 
   return (
 
-    <div className="min-h-screen bg-gray-50 py-10 px-5">
+    <div className="min-h-screen bg-[#0B0F19] text-white overflow-hidden relative">
 
-      <div className="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
+      {/* BACKGROUND GLOW */}
 
-        <div className="text-center mb-8">
+      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-purple-500/20 blur-[120px]" />
 
-          <h1 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 mb-2">
-            Creato AI
-          </h1>
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-cyan-500/20 blur-[120px]" />
 
-          <p className="text-gray-500">
-            Cinematic AI Content Generator
-          </p>
+      <div className="relative z-10 py-10 px-5">
 
-        </div>
+        <motion.div
 
-        <div className="space-y-6">
+          initial={{ opacity: 0, y: 30 }}
 
-          {/* CATEGORY */}
+          animate={{ opacity: 1, y: 0 }}
 
-          <div>
+          transition={{ duration: 0.6 }}
 
-            <label className="block text-sm font-semibold mb-2">
-              Category 📌
-            </label>
+          className="
+          max-w-6xl
+          mx-auto
+          backdrop-blur-xl
+          bg-white/5
+          border border-white/10
+          rounded-[32px]
+          shadow-2xl
+          p-8
+          "
+        >
 
-            <select
-              className="w-full p-3 border rounded-lg"
-              value={category}
-              onChange={(e) =>
-                setCategory(e.target.value)
-              }
+          {/* HEADER */}
+
+          <div className="text-center mb-10">
+
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="flex justify-center mb-4"
             >
 
-              {Object.keys(categoriesData).map((cat) => (
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-500 to-cyan-500 shadow-lg shadow-purple-500/30">
 
-                <option
-                  key={cat}
-                  value={cat}
-                >
-                  {cat}
-                </option>
+                <Sparkles size={40} />
 
-              ))}
+              </div>
 
-            </select>
+            </motion.div>
+
+            <h1 className="text-5xl font-black bg-gradient-to-r from-purple-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent mb-3">
+
+              Creato AI
+
+            </h1>
+
+            <p className="text-gray-400 text-lg">
+
+              Cinematic AI Content Generator
+
+            </p>
 
           </div>
 
-          {/* TOPIC */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-          <div>
+            {/* LEFT PANEL */}
 
-            <label className="block text-sm font-semibold mb-2">
-              Main Topic 🎯
-            </label>
+            <div className="space-y-5">
 
-            <input
-              type="text"
-              placeholder="Enter topic..."
-              className="w-full p-3 border rounded-lg"
-              value={topic}
-              onChange={(e) =>
-                setTopic(e.target.value)
-              }
-            />
+              {/* CATEGORY */}
 
-            <div className="mt-3 flex flex-wrap gap-2">
+              <div>
 
-              {suggestions.map((sug, idx) => (
+                <label className="block text-sm font-semibold mb-2">
+                  Category 📌
+                </label>
 
-                <button
-                  key={idx}
-                  onClick={() =>
-                    setTopic(sug)
+                <select
+                  className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-xl text-white outline-none"
+                  value={category}
+                  onChange={(e) =>
+                    setCategory(e.target.value)
                   }
-                  className="text-xs bg-blue-50 text-blue-600 px-3 py-1 rounded-full"
                 >
-                  {sug}
-                </button>
 
-              ))}
+                  {Object.keys(categoriesData).map((cat) => (
 
-            </div>
+                    <option
+                      key={cat}
+                      value={cat}
+                      className="bg-[#111827]"
+                    >
+                      {cat}
+                    </option>
 
-          </div>
+                  ))}
 
-          {/* FORMAT */}
+                </select>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              </div>
 
-            <div>
+              {/* TOPIC */}
 
-              <label className="block text-sm font-semibold mb-2">
-                Format 🎨
-              </label>
+              <div>
 
-              <select
-                className="w-full p-3 border rounded-lg"
-                value={format}
-                onChange={(e) =>
-                  setFormat(e.target.value)
-                }
+                <label className="block text-sm font-semibold mb-2">
+                  Topic 🎯
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Enter topic..."
+                  className="
+                  w-full
+                  p-4
+                  bg-white/5
+                  border border-white/10
+                  rounded-2xl
+                  backdrop-blur-xl
+                  text-white
+                  placeholder:text-gray-500
+                  outline-none
+                  "
+                  value={topic}
+                  onChange={(e) =>
+                    setTopic(e.target.value)
+                  }
+                />
+
+                <div className="flex flex-wrap gap-2 mt-3">
+
+                  {suggestions.map((sug, idx) => (
+
+                    <button
+                      key={idx}
+                      onClick={() =>
+                        setTopic(sug)
+                      }
+                      className="
+                      px-3
+                      py-2
+                      rounded-xl
+                      bg-cyan-500/10
+                      border border-cyan-500/20
+                      text-cyan-300
+                      text-xs
+                      "
+                    >
+                      {sug}
+                    </button>
+
+                  ))}
+
+                </div>
+
+              </div>
+
+              {/* FORMAT */}
+
+              <div className="grid grid-cols-2 gap-4">
+
+                <div>
+
+                  <label className="block text-sm font-semibold mb-2">
+                    Format 🎨
+                  </label>
+
+                  <select
+                    className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl text-white"
+                    value={format}
+                    onChange={(e) =>
+                      setFormat(e.target.value)
+                    }
+                  >
+
+                    <option className="bg-[#111827]">
+                      Infographic
+                    </option>
+
+                    <option className="bg-[#111827]">
+                      Poster
+                    </option>
+
+                  </select>
+
+                </div>
+
+                <div>
+
+                  <label className="block text-sm font-semibold mb-2">
+                    Ratio 📐
+                  </label>
+
+                  <select
+                    className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl text-white"
+                    value={aspectRatio}
+                    onChange={(e) =>
+                      setAspectRatio(e.target.value)
+                    }
+                  >
+
+                    <option className="bg-[#111827]">
+                      1:1 (Square)
+                    </option>
+
+                    <option className="bg-[#111827]">
+                      4:5 (Portrait)
+                    </option>
+
+                    <option className="bg-[#111827]">
+                      9:16 (Story/Reels)
+                    </option>
+
+                    <option className="bg-[#111827]">
+                      16:9 (Landscape)
+                    </option>
+
+                  </select>
+
+                </div>
+
+              </div>
+
+              {/* BRAND */}
+
+              <div>
+
+                <label className="block text-sm font-semibold mb-2">
+                  Brand Name 🏷️
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Brand..."
+                  className="
+                  w-full
+                  p-4
+                  bg-white/5
+                  border border-white/10
+                  rounded-2xl
+                  text-white
+                  placeholder:text-gray-500
+                  outline-none
+                  "
+                  value={brandName}
+                  onChange={(e) =>
+                    setBrandName(e.target.value)
+                  }
+                />
+
+              </div>
+
+              {/* LANGUAGE */}
+
+              <div>
+
+                <label className="block text-sm font-semibold mb-2">
+                  Language 🌐
+                </label>
+
+                <select
+                  className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl text-white"
+                  value={language}
+                  onChange={(e) =>
+                    setLanguage(e.target.value)
+                  }
+                >
+
+                  <option className="bg-[#111827]">
+                    English
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Sinhala
+                  </option>
+
+                </select>
+
+              </div>
+
+              {/* STYLE */}
+
+              <div>
+
+                <label className="block text-sm font-semibold mb-2">
+                  Style 🎬
+                </label>
+
+                <select
+                  className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl text-white"
+                  value={stylePreset}
+                  onChange={(e) =>
+                    setStylePreset(e.target.value)
+                  }
+                >
+
+                  <option className="bg-[#111827]">
+                    Cinematic
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Luxury
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Cyberpunk
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Minimal
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Warzone
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Sports
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Dark
+                  </option>
+
+                </select>
+
+              </div>
+
+              {/* QUALITY */}
+
+              <div>
+
+                <label className="block text-sm font-semibold mb-2">
+                  Quality 💎
+                </label>
+
+                <select
+                  className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl text-white"
+                  value={qualityLevel}
+                  onChange={(e) =>
+                    setQualityLevel(e.target.value)
+                  }
+                >
+
+                  <option className="bg-[#111827]">
+                    Standard
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Premium
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Ultra
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Insane Cinematic
+                  </option>
+
+                </select>
+
+              </div>
+
+              {/* PLATFORM */}
+
+              <div>
+
+                <label className="block text-sm font-semibold mb-2">
+                  Platform 🚀
+                </label>
+
+                <select
+                  className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl text-white"
+                  value={platformPreset}
+                  onChange={(e) =>
+                    setPlatformPreset(e.target.value)
+                  }
+                >
+
+                  <option className="bg-[#111827]">
+                    Instagram
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Facebook
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    TikTok
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    LinkedIn
+                  </option>
+
+                  <option className="bg-[#111827]">
+                    Pinterest
+                  </option>
+
+                </select>
+
+              </div>
+
+              {/* BUTTON */}
+
+              <motion.button
+
+                whileHover={{
+                  scale: 1.02
+                }}
+
+                whileTap={{
+                  scale: 0.98
+                }}
+
+                onClick={generateContent}
+
+                disabled={loading || !topic}
+
+                className="
+                w-full
+                bg-gradient-to-r
+                from-purple-500
+                via-cyan-500
+                to-blue-500
+                text-white
+                p-5
+                rounded-2xl
+                font-bold
+                text-lg
+                shadow-2xl
+                shadow-cyan-500/20
+                transition-all
+                "
               >
 
-                <option>
-                  Infographic
-                </option>
+                <div className="flex items-center justify-center gap-3">
 
-                <option>
-                  Poster
-                </option>
+                  <Rocket />
 
-              </select>
+                  {loading
+                    ? 'Generating Cinematic Content...'
+                    : 'Generate Viral Content'}
 
-            </div>
+                </div>
 
-            <div>
+              </motion.button>
 
-              <label className="block text-sm font-semibold mb-2">
-                Aspect Ratio 📐
-              </label>
+              {/* ERROR */}
 
-              <select
-                className="w-full p-3 border rounded-lg"
-                value={aspectRatio}
-                onChange={(e) =>
-                  setAspectRatio(e.target.value)
-                }
-              >
+              {errorMsg && (
 
-                <option>
-                  1:1 (Square)
-                </option>
+                <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-300">
 
-                <option>
-                  4:5 (Portrait)
-                </option>
+                  {errorMsg}
 
-                <option>
-                  9:16 (Story/Reels)
-                </option>
+                </div>
 
-                <option>
-                  16:9 (Landscape)
-                </option>
-
-              </select>
+              )}
 
             </div>
 
-          </div>
+            {/* RIGHT PANEL */}
 
-          {/* BRAND */}
-
-          <div>
-
-            <label className="block text-sm font-semibold mb-2">
-              Brand Name 🏷️
-            </label>
-
-            <input
-              type="text"
-              placeholder="Brand name..."
-              className="w-full p-3 border rounded-lg"
-              value={brandName}
-              onChange={(e) =>
-                setBrandName(e.target.value)
-              }
-            />
-
-          </div>
-
-          {/* LANGUAGE */}
-
-          <div>
-
-            <label className="block text-sm font-semibold mb-2">
-              Language 🌐
-            </label>
-
-            <select
-              className="w-full p-3 border rounded-lg"
-              value={language}
-              onChange={(e) =>
-                setLanguage(e.target.value)
-              }
-            >
-
-              <option>
-                English
-              </option>
-
-              <option>
-                Sinhala
-              </option>
-
-            </select>
-
-          </div>
-
-          {/* STYLE PRESET */}
-
-          <div>
-
-            <label className="block text-sm font-semibold mb-2">
-              Style Preset 🎬
-            </label>
-
-            <select
-              className="w-full p-3 border rounded-lg"
-              value={stylePreset}
-              onChange={(e) =>
-                setStylePreset(e.target.value)
-              }
-            >
-
-              <option>Cinematic</option>
-              <option>Luxury</option>
-              <option>Cyberpunk</option>
-              <option>Minimal</option>
-              <option>Warzone</option>
-              <option>Sports</option>
-              <option>Dark</option>
-
-            </select>
-
-          </div>
-
-          {/* QUALITY */}
-
-          <div>
-
-            <label className="block text-sm font-semibold mb-2">
-              Quality Level 💎
-            </label>
-
-            <select
-              className="w-full p-3 border rounded-lg"
-              value={qualityLevel}
-              onChange={(e) =>
-                setQualityLevel(e.target.value)
-              }
-            >
-
-              <option>Standard</option>
-              <option>Premium</option>
-              <option>Ultra</option>
-              <option>Insane Cinematic</option>
-
-            </select>
-
-          </div>
-
-          {/* PLATFORM */}
-
-          <div>
-
-            <label className="block text-sm font-semibold mb-2">
-              Platform 🚀
-            </label>
-
-            <select
-              className="w-full p-3 border rounded-lg"
-              value={platformPreset}
-              onChange={(e) =>
-                setPlatformPreset(e.target.value)
-              }
-            >
-
-              <option>Instagram</option>
-              <option>Facebook</option>
-              <option>TikTok</option>
-              <option>LinkedIn</option>
-              <option>Pinterest</option>
-
-            </select>
-
-          </div>
-
-          {/* BUTTON */}
-
-          <button
-            onClick={generateContent}
-            disabled={loading || !topic}
-            className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4 rounded-xl font-bold"
-          >
-
-            {loading
-              ? '✨ Generating...'
-              : '🚀 Generate Content'}
-
-          </button>
-
-          {/* ERROR */}
-
-          {errorMsg && (
-
-            <div className="p-4 bg-red-50 text-red-600 rounded-xl">
-
-              {errorMsg}
-
-            </div>
-
-          )}
-
-          {/* RESULT */}
-
-          {result && (
-
-            <div className="space-y-6 mt-10">
+            <div className="space-y-5">
 
               {/* IMAGE PROMPT */}
 
-              {result.imagePrompt && (
+              {result?.imagePrompt && (
 
-                <div className="bg-blue-50 p-5 rounded-xl">
+                <div className="
+                bg-white/5
+                border border-white/10
+                backdrop-blur-xl
+                rounded-3xl
+                p-6
+                shadow-xl
+                ">
 
-                  <div className="flex justify-between items-center mb-3">
+                  <div className="flex justify-between items-center mb-4">
 
-                    <h4 className="font-bold">
+                    <h3 className="text-xl font-bold text-cyan-300">
+
                       🖼️ Image Prompt
-                    </h4>
+
+                    </h3>
 
                     <button
                       onClick={() =>
@@ -640,18 +811,27 @@ export default function Home() {
                           'imagePrompt'
                         )
                       }
+                      className="
+                      px-4
+                      py-2
+                      rounded-xl
+                      bg-cyan-500/20
+                      hover:bg-cyan-500/30
+                      border border-cyan-400/20
+                      transition-all
+                      "
                     >
 
-                      {copiedSection === 'imagePrompt'
-                        ? '✅'
-                        : '📋'}
+                      <Copy size={18} />
 
                     </button>
 
                   </div>
 
-                  <p className="whitespace-pre-wrap">
+                  <p className="text-gray-300 whitespace-pre-wrap leading-8">
+
                     {result.imagePrompt}
+
                   </p>
 
                 </div>
@@ -660,15 +840,24 @@ export default function Home() {
 
               {/* CAPTION */}
 
-              {result.caption && (
+              {result?.caption && (
 
-                <div className="bg-purple-50 p-5 rounded-xl">
+                <div className="
+                bg-white/5
+                border border-white/10
+                backdrop-blur-xl
+                rounded-3xl
+                p-6
+                shadow-xl
+                ">
 
-                  <div className="flex justify-between items-center mb-3">
+                  <div className="flex justify-between items-center mb-4">
 
-                    <h4 className="font-bold">
+                    <h3 className="text-xl font-bold text-purple-300">
+
                       📝 Caption
-                    </h4>
+
+                    </h3>
 
                     <button
                       onClick={() =>
@@ -677,18 +866,27 @@ export default function Home() {
                           'caption'
                         )
                       }
+                      className="
+                      px-4
+                      py-2
+                      rounded-xl
+                      bg-purple-500/20
+                      hover:bg-purple-500/30
+                      border border-purple-400/20
+                      transition-all
+                      "
                     >
 
-                      {copiedSection === 'caption'
-                        ? '✅'
-                        : '📋'}
+                      <Copy size={18} />
 
                     </button>
 
                   </div>
 
-                  <p className="whitespace-pre-wrap">
+                  <p className="text-gray-300 whitespace-pre-wrap leading-8">
+
                     {result.caption}
+
                   </p>
 
                 </div>
@@ -697,15 +895,24 @@ export default function Home() {
 
               {/* HASHTAGS */}
 
-              {result.hashtags && (
+              {result?.hashtags && (
 
-                <div className="bg-gray-100 p-5 rounded-xl">
+                <div className="
+                bg-white/5
+                border border-white/10
+                backdrop-blur-xl
+                rounded-3xl
+                p-6
+                shadow-xl
+                ">
 
-                  <div className="flex justify-between items-center mb-3">
+                  <div className="flex justify-between items-center mb-4">
 
-                    <h4 className="font-bold">
+                    <h3 className="text-xl font-bold text-pink-300">
+
                       🏷️ Hashtags
-                    </h4>
+
+                    </h3>
 
                     <button
                       onClick={() =>
@@ -714,18 +921,27 @@ export default function Home() {
                           'hashtags'
                         )
                       }
+                      className="
+                      px-4
+                      py-2
+                      rounded-xl
+                      bg-pink-500/20
+                      hover:bg-pink-500/30
+                      border border-pink-400/20
+                      transition-all
+                      "
                     >
 
-                      {copiedSection === 'hashtags'
-                        ? '✅'
-                        : '📋'}
+                      <Copy size={18} />
 
                     </button>
 
                   </div>
 
-                  <p>
+                  <p className="text-pink-300 leading-8">
+
                     {result.hashtags}
+
                   </p>
 
                 </div>
@@ -734,9 +950,9 @@ export default function Home() {
 
             </div>
 
-          )}
+          </div>
 
-        </div>
+        </motion.div>
 
       </div>
 
