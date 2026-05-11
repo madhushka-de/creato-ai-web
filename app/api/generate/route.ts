@@ -31,6 +31,10 @@ type FormatClass =
   | 'photo_background'
   | 'standard';
 
+// =========================
+// FORMAT CLASSIFIER
+// =========================
+
 function classifyFormat(format: string): FormatClass {
 
   const f = format.toLowerCase();
@@ -47,14 +51,13 @@ function classifyFormat(format: string): FormatClass {
 }
 
 // =========================
-// CATEGORY STYLE ENGINE
+// CATEGORY ENGINE
 // =========================
 
 function getCategoryDirection(category: string): string {
 
   const c = category.toLowerCase();
 
-  // NEWS
   if (
     c.includes('news') ||
     c.includes('war') ||
@@ -62,113 +65,330 @@ function getCategoryDirection(category: string): string {
   ) {
 
     return `
-CATEGORY DIRECTION — NEWS / BREAKING NEWS:
-
-Create visuals with:
 Reuters editorial realism,
 BBC documentary atmosphere,
 CNN breaking-news urgency,
 cinematic war-report aesthetic,
-dramatic environmental storytelling.
-
-Use:
-dark navy,
-burnt orange,
-smoke,
-dust,
-cinematic destruction,
-map overlays,
-HUD elements,
+dramatic environmental storytelling,
+dark navy tones,
+burnt orange lighting,
+HUD overlays,
 emergency typography,
-broadcast-grade layouts.
-
-The scene must feel realistic,
-urgent,
-and emotionally powerful.
+broadcast-grade composition.
 `;
   }
 
-  // FOODS
   if (
     c.includes('food') ||
     c.includes('foods') ||
-    c.includes('drink') ||
-    c.includes('beverage')
+    c.includes('drink')
   ) {
 
     return `
-CATEGORY DIRECTION — FOOD / DRINK:
-
-Create premium commercial food photography.
-
-Use:
+Premium commercial food photography,
 mouth-watering realism,
-studio lighting,
-fresh ingredient splashes,
+studio food lighting,
 macro textures,
 condensation droplets,
-premium packaging presentation,
-high-end advertising aesthetic.
-
-Visuals should feel:
-fresh,
-luxurious,
-clean,
-appetizing,
-and commercial-agency quality.
-
-Use strong color contrast
-and realistic food texture detail.
+luxury restaurant advertising aesthetic.
 `;
   }
 
-  // ADVERTISEMENTS
   if (
     c.includes('advertisement') ||
-    c.includes('advertisements') ||
-    c.includes('ad') ||
-    c.includes('branding')
+    c.includes('branding') ||
+    c.includes('ad')
   ) {
 
     return `
-CATEGORY DIRECTION — ADVERTISEMENT:
-
-Create luxury commercial campaign visuals.
-
-Visual style should feel like:
-Nike campaign,
-Apple keynote visuals,
-Netflix promo art,
-Red Bull commercial poster,
-luxury product launch campaign.
-
-Focus on:
-brand storytelling,
-clean hierarchy,
-premium composition,
-high-end advertising realism,
-and emotional visual impact.
-
-The result must feel expensive,
-modern,
-viral,
-and globally marketable.
+Luxury commercial campaign visuals,
+Nike campaign energy,
+Apple keynote aesthetic,
+Netflix promotional composition,
+premium brand storytelling,
+high-end advertising realism.
 `;
   }
 
-  // DEFAULT
   return `
-CATEGORY DIRECTION:
-
-Create cinematic premium visuals
-with strong emotional storytelling,
-high-end composition,
-and modern social media appeal.
+Cinematic premium social media visuals,
+high emotional storytelling,
+modern composition.
 `;
 }
 
 // =========================
-// PROMPT ENGINE
+// STYLE PRESET ENGINE
+// =========================
+
+function getStylePreset(style: string): string {
+
+  const s = style.toLowerCase();
+
+  if (s.includes('luxury')) {
+    return `
+Luxury commercial aesthetic,
+premium gold accents,
+expensive visual hierarchy,
+high-end fashion campaign atmosphere.
+`;
+  }
+
+  if (s.includes('cyberpunk')) {
+    return `
+Cyberpunk neon atmosphere,
+futuristic holograms,
+dark sci-fi environments,
+electric lighting effects.
+`;
+  }
+
+  if (s.includes('minimal')) {
+    return `
+Apple-style clean minimalism,
+large negative space,
+clean premium composition,
+soft shadows.
+`;
+  }
+
+  if (s.includes('warzone')) {
+    return `
+Reuters battlefield realism,
+dust,
+smoke,
+war-documentary atmosphere,
+high tension visuals.
+`;
+  }
+
+  if (s.includes('sports')) {
+    return `
+Nike sports campaign energy,
+dynamic movement,
+high-adrenaline visuals,
+powerful athlete framing.
+`;
+  }
+
+  if (s.includes('dark')) {
+    return `
+Dark moody atmosphere,
+deep blacks,
+cinematic shadows,
+dramatic contrast.
+`;
+  }
+
+  return `
+Hollywood blockbuster cinematic composition,
+epic visual storytelling,
+high-end cinematic atmosphere.
+`;
+}
+
+// =========================
+// QUALITY ENGINE
+// =========================
+
+function getQualityLevel(level: string): string {
+
+  const q = level.toLowerCase();
+
+  if (q.includes('insane')) {
+
+    return `
+16K ultra-detailed realism,
+Oscar-level cinematic composition,
+extreme micro-details,
+hyper-real textures,
+Hollywood blockbuster quality,
+museum-grade visual quality,
+ultra complex lighting,
+masterpiece visual engineering.
+`;
+  }
+
+  if (q.includes('ultra')) {
+
+    return `
+8K ultra-HD,
+high-end cinematic realism,
+premium lighting,
+sharp details,
+award-winning composition.
+`;
+  }
+
+  if (q.includes('premium')) {
+
+    return `
+premium commercial quality,
+cinematic composition,
+professional-grade lighting,
+clean visual hierarchy.
+`;
+  }
+
+  return `
+standard high-quality social media visual.
+`;
+}
+
+// =========================
+// PLATFORM ENGINE
+// =========================
+
+function getPlatformPreset(platform: string): string {
+
+  const p = platform.toLowerCase();
+
+  if (p.includes('instagram')) {
+
+    return `
+Instagram-optimized visual,
+bold focal point,
+high contrast,
+scroll-stopping composition,
+viral visual energy.
+`;
+  }
+
+  if (p.includes('facebook')) {
+
+    return `
+Facebook engagement-focused visuals,
+easy-to-read typography,
+emotionally engaging storytelling.
+`;
+  }
+
+  if (p.includes('tiktok')) {
+
+    return `
+TikTok-style aggressive hooks,
+fast attention visuals,
+youth-focused viral composition.
+`;
+  }
+
+  if (p.includes('linkedin')) {
+
+    return `
+Professional LinkedIn aesthetic,
+clean premium corporate visuals,
+trustworthy composition.
+`;
+  }
+
+  if (p.includes('pinterest')) {
+
+    return `
+Pinterest-optimized design,
+beautiful aesthetic composition,
+highly saveable layout.
+`;
+  }
+
+  return `
+Modern premium social media visuals.
+`;
+}
+
+// =========================
+// CAMERA ENGINE
+// =========================
+
+function getCameraDirection(category: string): string {
+
+  const c = category.toLowerCase();
+
+  if (c.includes('food')) {
+
+    return `
+Macro food photography,
+85mm macro lens,
+cinematic food lighting,
+close-up texture detail.
+`;
+  }
+
+  if (c.includes('news')) {
+
+    return `
+Documentary-style camera work,
+cinematic drone shots,
+journalistic realism,
+battlefield perspective.
+`;
+  }
+
+  if (c.includes('fitness')) {
+
+    return `
+Low-angle hero framing,
+dynamic sports photography,
+high-energy movement shots.
+`;
+  }
+
+  if (c.includes('advertisement')) {
+
+    return `
+Luxury commercial camera work,
+anamorphic lens,
+premium product framing,
+cinematic ad composition.
+`;
+  }
+
+  return `
+Cinematic professional photography.
+`;
+}
+
+// =========================
+// TYPOGRAPHY ENGINE
+// =========================
+
+function getTypographyDirection(category: string): string {
+
+  const c = category.toLowerCase();
+
+  if (c.includes('news')) {
+
+    return `
+Aggressive breaking-news typography,
+broadcast-news hierarchy,
+bold emergency headlines.
+`;
+  }
+
+  if (c.includes('food')) {
+
+    return `
+Rounded premium food typography,
+friendly commercial hierarchy,
+clean menu-style font system.
+`;
+  }
+
+  if (c.includes('advertisement')) {
+
+    return `
+Luxury brand typography,
+Apple/Nike-style hierarchy,
+premium minimal fonts.
+`;
+  }
+
+  return `
+Modern cinematic typography hierarchy.
+`;
+}
+
+// =========================
+// MAIN PROMPT ENGINE
 // =========================
 
 function buildImagePromptInstruction(
@@ -183,319 +403,184 @@ function buildImagePromptInstruction(
     aspectRatio.includes('9:16') ||
     aspectRatio.includes('4:5');
 
-  const cinematicEngine = `
-ultra-realistic cinematic composition,
-hyper-detailed visual storytelling,
-Hollywood blockbuster atmosphere,
-AAA game cinematic quality,
-editorial advertising aesthetic,
-Octane Render,
-Unreal Engine 5,
-Cinema4D,
-ray-traced global illumination,
-volumetric lighting,
-8K ultra-HD,
-extreme micro-details,
-HDR color grading,
-award-winning Behance presentation`;
-
-  const typographyRule = `
-Typography must be deeply integrated INTO the artwork itself.
-Text is NOT floating.
-Text interacts with lighting, smoke, particles, reflections, depth, perspective, and environment.
-Use premium cinematic typography hierarchy with giant headline + smaller supporting text.
-`;
-
   const brandRule = brandName
     ? `
-BRAND INTEGRATION:
-
-The brand name "${brandName}" MUST appear ONLY as a small clean text-based logo.
-
-CRITICAL RULES:
-- Brand text must NEVER dominate the composition.
-- Keep the brand name subtle, premium, and minimal.
-- Use ONLY typography-based branding.
-- No giant logos.
-- No oversized watermark feel.
-- No distracting placement.
-
-BEST PLACEMENT LOGIC:
-- Automatically place the brand name in the visually safest area.
-- Prefer:
-  top-left corner,
-  bottom-center,
-  bottom-left,
-  or clean negative-space zones.
-- Placement must adapt intelligently to the composition.
-
-STYLE:
-minimal luxury typography,
-small modern sans-serif logo,
-subtle glow,
-clean emboss,
-matte white,
-soft metallic,
-or elegant monochrome finish.
-
-The brand text should feel like:
-Netflix documentary branding,
-Nike campaign footer,
-Apple keynote corner branding,
-or premium movie-poster studio mark.
-
-Maintain strong visual hierarchy:
-MAIN SUBJECT > HEADLINE > SUPPORTING ELEMENTS > BRAND NAME.
-
-Brand presence should feel expensive and professional,
-NOT loud or intrusive.
+The brand name "${brandName}" must appear ONLY as a small premium typography-based logo.
+Keep branding subtle and cinematic.
+Best placement:
+top-left,
+bottom-left,
+bottom-center,
+or clean negative-space zones.
+Never overpower the composition.
 `
     : `
-Reserve safe clean negative space for future logo placement.
+Reserve clean space for future logo placement.
 `;
-
-  // =========================
-  // POSTERS / INFOGRAPHICS
-  // =========================
 
   if (formatClass === 'visual_heavy') {
 
     return `
-"imagePrompt":
 Create an ultra-premium ${format} design about "${topic}" in ${aspectRatio} format.
 
-MAIN VISUAL CONCEPT:
-Create ONE dominant hero scene with cinematic storytelling.
-The visual must instantly communicate emotion, scale, intensity, and meaning.
-Avoid generic stock-photo look completely.
+Create one dominant cinematic hero scene.
 
-VISUAL STYLE:
-${cinematicEngine}
+Use:
+hyper-realistic cinematic composition,
+Hollywood blockbuster atmosphere,
+editorial advertising realism,
+Octane Render,
+Unreal Engine 5,
+Cinema4D,
+8K ultra-HD,
+volumetric lighting,
+HDR color grading.
 
 COMPOSITION:
 ${isVertical
   ? `
-Vertical blockbuster layout.
-Strong focal point in center-upper frame.
-Foreground / midground / background depth separation.
-Large cinematic empty zones for typography.
+Vertical cinematic layout,
+strong focal point,
+foreground/midground/background separation.
 `
   : `
-Balanced cinematic widescreen composition.
-Rule-of-thirds layout.
-Strong directional eye flow.
+Balanced widescreen cinematic composition,
+rule-of-thirds layout.
 `
 }
 
-DEPTH & LAYERS:
-Include:
-foreground particles,
-midground subject,
-background atmosphere,
-depth haze,
-volumetric fog,
+DEPTH:
+particles,
+fog,
+smoke,
 light streaks,
-cinematic smoke,
 ambient dust,
-subtle debris,
-micro-texture overlays.
+micro-detail overlays.
 
 LIGHTING:
-Use cinematic contrast lighting:
-orange fire glow,
-cold blue shadows,
-rim lighting,
 god rays,
+rim lighting,
+deep shadows,
 reflective highlights,
-soft bloom,
-realistic shadow falloff.
+soft cinematic bloom.
 
-TEXTURE DETAILS:
+TEXTURE:
 brushed metal,
-wet reflections,
-scratched surfaces,
-grunge overlays,
-film grain,
-paper texture,
 glass reflections,
-carbon fiber,
-neon diffusion,
+film grain,
+grunge overlays,
 heat distortion.
 
-COLOR SYSTEM:
-Use intentional cinematic palette:
-deep charcoal black,
-burnt orange,
-electric red,
-neon teal,
-warm gold accents.
-High contrast but premium.
-
-CAMERA:
-Sony A7R IV,
-cinematic anamorphic lens,
-f/1.8 aperture,
-shallow depth of field,
-hyper-real reflections,
-realistic perspective distortion.
-
 TYPOGRAPHY:
-${typographyRule}
+Typography deeply integrated into artwork.
+Text must feel physically embedded into scene.
 
-HEADLINE STYLE:
-Massive bold cinematic title.
-Looks physically embedded into scene.
-Premium font aesthetic similar to:
-Bebas Neue,
-Anton,
-Oswald,
-or modern luxury editorial typography.
+HEADLINE:
+Massive cinematic title.
+Premium typography hierarchy.
 
-INFOGRAPHIC QUALITY:
-If information cards exist:
-use futuristic HUD panels,
-glassmorphism UI,
-clean spacing,
-thin glowing borders,
-premium data visualization,
-high-end infographic hierarchy.
-
-EMOTIONAL IMPACT:
-The image must trigger:
-instant awe,
-urgency,
-power,
-curiosity,
-or inspiration within 1 second.
-
-BRAND:
 ${brandRule}
 
 NEGATIVE PROMPT:
-low quality,
 cheap poster look,
-bad anatomy,
 flat lighting,
 low contrast,
+blurry details,
 pixelated text,
-messy composition,
 watermark,
-stock image appearance,
-weak typography,
-blurry details.
+messy composition.
 
-FINAL QUALITY TAGS:
+QUALITY TAGS:
 masterpiece,
-viral social media design,
-luxury cinematic poster,
-Netflix documentary aesthetic,
-Reuters editorial quality,
-Apple keynote presentation quality,
-ultra-sharp details,
-print-ready,
 trending on Behance,
 ArtStation featured,
-Visual by AI PROMPT GALLERY.
+Netflix documentary aesthetic,
+Apple keynote presentation quality.
 `;
   }
-
-  // =========================
-  // REELS / STORIES
-  // =========================
 
   if (formatClass === 'photo_background') {
 
     return `
-"imagePrompt":
 Create a cinematic background scene for "${topic}" in ${aspectRatio} format.
 
-STYLE:
-minimal cinematic photography,
-premium atmosphere,
-luxury social media aesthetic,
+Luxury cinematic photography,
 Sony A7R IV,
 24mm lens,
 f/2.8,
-shallow depth of field,
-8K ultra realistic.
+shallow DOF,
+8K realism.
 
-ENVIRONMENT:
-Highly atmospheric scene with realistic lighting and strong depth.
 No text.
-No UI.
 No watermark.
 
-LIGHTING:
-golden hour glow,
+Use:
+cinematic fog,
+golden-hour lighting,
 neon reflections,
-cinematic moody shadows,
-soft bloom,
-fog atmosphere.
-
-QUALITY:
-hyper realistic,
-film still quality,
-Netflix cinematic look,
-premium advertisement photography,
-masterpiece.
+premium atmosphere,
+soft bloom.
 `;
   }
 
-  // =========================
-  // STANDARD
-  // =========================
-
   return `
-"imagePrompt":
 Create a premium cinematic social media visual for "${topic}" in ${aspectRatio} format.
 
-STYLE:
-ultra realistic,
-premium commercial advertising,
-editorial photography,
-Octane render,
+Use:
+commercial advertising realism,
 cinematic lighting,
 8K quality,
-luxury composition.
-
-SUBJECT:
-Highly detailed hero subject with emotional storytelling and premium composition.
-
-LIGHTING:
-dramatic soft lighting,
-rim light,
-volumetric atmosphere,
-cinematic shadows.
-
-COLOR:
-deep cinematic color grading with premium contrast.
-
-CAMERA:
-Sony A7R IV,
-85mm portrait lens,
-f/1.4,
-shallow DOF.
+luxury composition,
+editorial photography.
 
 ${brandRule}
-
-QUALITY TAGS:
-masterpiece,
-hyper detailed,
-premium advertising,
-viral social media aesthetic,
-Behance quality.
 `;
+}
+
+// =========================
+// SAFE JSON PARSER
+// =========================
+
+function safeJsonParse(content: string) {
+
+  try {
+
+    return JSON.parse(content);
+
+  } catch {
+
+    const cleaned =
+      content
+        .replace(/^```json/i, '')
+        .replace(/^```/, '')
+        .replace(/```$/, '')
+        .trim();
+
+    const match =
+      cleaned.match(/\{[\s\S]*\}/);
+
+    if (!match) {
+      throw new Error(
+        'Invalid JSON response'
+      );
+    }
+
+    return JSON.parse(match[0]);
+  }
 }
 
 // =========================
 // API ROUTE
 // =========================
 
-export async function POST(req: NextRequest) {
+export async function POST(
+  req: NextRequest
+) {
 
   try {
 
-    const body = await req.json();
+    const body =
+      await req.json();
 
     const {
       category,
@@ -504,16 +589,20 @@ export async function POST(req: NextRequest) {
       aspectRatio,
       brandName = '',
       language,
+      stylePreset = 'Cinematic',
+      qualityLevel = 'Ultra',
+      platformPreset = 'Instagram',
     } = body;
 
     if (!topic || !format) {
 
       return NextResponse.json(
         {
-          error: 'Missing required fields: topic, format',
+          error:
+            'Missing required fields'
         },
         {
-          status: 400,
+          status: 400
         }
       );
     }
@@ -521,30 +610,33 @@ export async function POST(req: NextRequest) {
     const formatClass =
       classifyFormat(format);
 
-    const isVisual =
-      formatClass === 'visual_heavy';
-
     const categoryDirection =
       getCategoryDirection(category);
+
+    const styleDirection =
+      getStylePreset(stylePreset);
+
+    const qualityDirection =
+      getQualityLevel(qualityLevel);
+
+    const platformDirection =
+      getPlatformPreset(platformPreset);
+
+    const cameraDirection =
+      getCameraDirection(category);
+
+    const typographyDirection =
+      getTypographyDirection(category);
 
     const languageInstruction =
       language === 'Sinhala'
         ? `
-"caption" සහ "hashtags" Sinhala script (සිංහල) වලින් ලිවිය යුතුයි.
-"imagePrompt" සෑම විටම English පමණි.
-THIS IS AN ABSOLUTE RULE.
+Caption and hashtags must be written in Sinhala Unicode.
+Image prompt must ALWAYS remain in English.
 `
         : `
-All three fields MUST be in English.
+All output must be in English.
 `;
-
-    const brandCaptionNote =
-      brandName
-        ? `
-Brand name "${brandName}" MUST appear naturally in the caption.
-Weave it into the storytelling naturally.
-`
-        : '';
 
     const imagePromptInstruction =
       buildImagePromptInstruction(
@@ -556,113 +648,65 @@ Weave it into the storytelling naturally.
       );
 
     const systemPrompt = `
-You are an elite viral social media strategist
-and world-class AI art director.
+You are an elite AI art director
+and viral content strategist.
 
-Task Context:
 Topic="${topic}"
 Category="${category}"
 Format="${format}"
-Aspect Ratio="${aspectRatio}"
-${brandName ? `Brand="${brandName}"` : ''}
+AspectRatio="${aspectRatio}"
 
 ${categoryDirection}
 
+${styleDirection}
+
+${qualityDirection}
+
+${platformDirection}
+
+${cameraDirection}
+
+${typographyDirection}
+
 ${languageInstruction}
 
-Avoid generic AI art wording.
-Every scene must feel uniquely directed and visually intentional.
+Avoid generic AI wording.
 
-IMAGE PROMPT MUST FEEL LIKE
-A $50,000 CREATIVE AGENCY CAMPAIGN BRIEF.
-
-The image prompt must feel:
+Every output must feel:
 cinematic,
 premium,
+visually expensive,
 emotionally powerful,
-composition-aware,
-deeply art directed,
-and visually expensive.
+and professionally art directed.
 
-Never generate lazy prompts.
-Never generate generic AI wording.
-Every output must feel handcrafted by a senior creative director.
+The image prompt should feel like
+a $50,000 creative agency campaign brief.
 
-⚠️ OUTPUT RULES — VIOLATING ANY RULE = FAILURE
+JSON RULES:
+Return ONLY raw JSON.
 
-- Respond ONLY with raw JSON.
-- No markdown.
-- No backticks.
-- No explanations.
-- No intro text.
-- No extra commentary.
+Required keys:
+imagePrompt
+caption
+hashtags
 
-JSON MUST contain EXACTLY 3 keys:
-
-1. "imagePrompt"
-2. "caption"
-3. "hashtags"
-
-No extra keys allowed.
-
-${imagePromptInstruction}
-
-"caption":
-- Line 1:
-Scroll-stopping hook.
-Maximum 10 words.
-
-- Lines 2–4:
-Emotion,
-storytelling,
-controversy,
-value,
-or curiosity.
-
-- Use emojis naturally.
-- Do NOT overuse emojis.
-
-${isVisual
-  ? `
-- Add a powerful CTA at the end.
-`
-  : ''}
-
-${brandCaptionNote}
-
-${language === 'Sinhala'
-  ? `
-Entire caption MUST be in Sinhala Unicode.
-`
-  : `
-Caption must be English only.
-`
-}
-
-"hashtags":
-- EXACTLY 7 hashtags.
-- One single space-separated string.
-- Mix:
-2 mega hashtags,
-3 niche hashtags,
-2 topic/brand hashtags.
-
-${language === 'Sinhala'
-  ? `
-Use 3-4 Sinhala hashtags
-and 3-4 English hashtags.
-`
-  : `
-English hashtags only.
-`
-}
-
-Example:
-#design #poster #cinematic #branding #viral #aiart #socialmedia
+No markdown.
+No explanations.
 `;
 
-    const chatCompletion =
+    const completion =
       await groq.chat.completions.create({
+
+        model:
+          'llama-3.3-70b-versatile',
+
+        temperature: 0.95,
+
+        max_tokens: 3500,
+
+        response_format: {
+          type: 'json_object',
+        },
 
         messages: [
 
@@ -674,96 +718,37 @@ Example:
           {
             role: 'user',
             content:
-`Create a world-class viral social media content package.
+`
+Create a complete viral content package.
 
-Topic: "${topic}"
-Format: "${format}"
-Aspect Ratio: "${aspectRatio}"
+IMAGE PROMPT:
+${imagePromptInstruction}
 
-${brandName
-  ? `Brand: "${brandName}"`
-  : 'No brand provided.'
-}
+CAPTION:
+Create a viral social media caption.
 
-The image prompt must feel
-cinematic,
-premium,
-high-budget,
-and visually unforgettable.`,
+HASHTAGS:
+Generate exactly 7 hashtags.
+`,
           },
         ],
-
-        model: 'llama-3.3-70b-versatile',
-
-        temperature: 0.95,
-
-        max_tokens: 3500,
-
-        response_format: {
-          type: 'json_object',
-        },
       });
 
-    const rawContent =
-      chatCompletion.choices[0]?.message?.content;
+    const raw =
+      completion
+        .choices?.[0]
+        ?.message
+        ?.content;
 
-    if (!rawContent) {
-      throw new Error(
-        'Empty response from model'
-      );
-    }
-
-    // =========================
-    // CLEAN RESPONSE
-    // =========================
-
-    const cleaned = rawContent
-      .replace(/^```(?:json)?\s*/i, '')
-      .replace(/\s*```$/i, '')
-      .trim();
-
-    let parsed: Record<string, string>;
-
-    try {
-
-      parsed = JSON.parse(cleaned);
-
-    } catch {
-
-      const match =
-        cleaned.match(/\{[\s\S]*\}/);
-
-      if (!match) {
-
-        throw new Error(
-          'Model returned invalid JSON'
-        );
-      }
-
-      parsed = JSON.parse(match[0]);
-    }
-
-    // =========================
-    // VALIDATION
-    // =========================
-
-    const required = [
-      'imagePrompt',
-      'caption',
-      'hashtags',
-    ];
-
-    const missing =
-      required.filter(
-        key => !parsed[key]
-      );
-
-    if (missing.length > 0) {
+    if (!raw) {
 
       throw new Error(
-        `Missing required fields: ${missing.join(', ')}`
+        'Empty AI response'
       );
     }
+
+    const parsed =
+      safeJsonParse(raw);
 
     return NextResponse.json(parsed);
 
@@ -776,7 +761,8 @@ and visually unforgettable.`,
 
     return NextResponse.json(
       {
-        error: 'Failed to generate content',
+        error:
+          'Failed to generate content',
         detail:
           error instanceof Error
             ? error.message
