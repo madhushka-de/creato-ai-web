@@ -3,33 +3,159 @@
 import { useState, useEffect } from 'react';
 
 const categoriesData: Record<string, string[]> = {
+
   "Technology": [
     "New AI Tools",
     "Smartphone Hacks",
     "Future of Web3",
     "Coding Tips",
-    "Tech Gadgets 2026"
+    "Tech Gadgets 2026",
+    "Cybersecurity Basics",
+    "Cloud Computing Trends",
+    "Software Engineering"
+  ],
+
+  "Business": [
+    "Startup Mistakes",
+    "Leadership Skills",
+    "Passive Income",
+    "Entrepreneurship",
+    "Sales Strategies",
+    "Business Growth",
+    "Team Building",
+    "Market Trends"
+  ],
+
+  "Digital Marketing": [
+    "SEO Hacks",
+    "Instagram Growth",
+    "Viral Hooks",
+    "Email Marketing",
+    "Content Strategy",
+    "TikTok Trends",
+    "Facebook Ads",
+    "Copywriting Tips"
+  ],
+
+  "Motivation": [
+    "Morning Routine",
+    "Overcoming Failure",
+    "Discipline",
+    "Success Quotes",
+    "Productivity Hacks",
+    "Goal Setting",
+    "Mindset Shift",
+    "Stay Focused"
+  ],
+
+  "Psychology": [
+    "Body Language",
+    "Habit Building",
+    "Human Behavior",
+    "Mindset Shift",
+    "Emotional Intelligence",
+    "Overcoming Anxiety",
+    "Dark Psychology",
+    "Cognitive Biases"
+  ],
+
+  "ICT": [
+    "Cloud Computing",
+    "Cyber Security",
+    "Networking Basics",
+    "Tech Careers",
+    "Database Management",
+    "IoT Explained",
+    "Server Setup",
+    "IT Certifications"
+  ],
+
+  "Health & Fitness": [
+    "Home Workouts",
+    "Healthy Diet Hacks",
+    "Mental Health",
+    "Weight Loss Tips",
+    "Muscle Building",
+    "Yoga Basics",
+    "Sleep Optimization",
+    "Nutrition Myths"
+  ],
+
+  "Personal Finance": [
+    "Crypto Updates",
+    "Money Saving Tips",
+    "Investing 101",
+    "Stock Market",
+    "Budgeting Hacks",
+    "Financial Freedom",
+    "Credit Score",
+    "Real Estate"
+  ],
+
+  "Travel & Lifestyle": [
+    "Hidden Gems",
+    "Travel Hacks",
+    "Minimalism",
+    "Digital Nomad Life",
+    "Solo Travel",
+    "Packing Tips",
+    "Budget Travel",
+    "Photography Tips"
+  ],
+
+  "Sports": [
+    "Football Highlights",
+    "Cricket Match Update",
+    "UFC Knockout",
+    "NBA Finals",
+    "Athlete Motivation",
+    "Fitness Champion",
+    "Sports Car Promo",
+    "Extreme Training"
+  ],
+
+  "Military": [
+    "F-22 Raptor",
+    "Modern Warfare",
+    "Special Forces",
+    "Military Technology",
+    "Tank Battle",
+    "Airstrike Mission",
+    "Naval Operations",
+    "Combat Drone"
   ],
 
   "News": [
     "Breaking War Update",
     "Global Crisis",
     "Political Conflict",
-    "Economic Collapse"
+    "Military Technology",
+    "World Headlines",
+    "Emergency Situation",
+    "Economic Collapse",
+    "International Tension"
   ],
 
   "Foods": [
     "Luxury Burger Ad",
     "Street Food Photography",
+    "Healthy Meal Promotion",
+    "Restaurant Launch",
     "Coffee Advertisement",
-    "Dessert Campaign"
+    "Dessert Campaign",
+    "Fast Food Combo",
+    "Premium Drink Visual"
   ],
 
   "Advertisements": [
     "Luxury Car Campaign",
     "Fashion Brand Promotion",
     "Tech Product Launch",
-    "Perfume Advertisement"
+    "Fitness Brand Ad",
+    "Premium Watch Commercial",
+    "Perfume Advertisement",
+    "Modern Billboard Design",
+    "Social Media Ad Campaign"
   ]
 };
 
